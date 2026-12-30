@@ -1,16 +1,17 @@
 // efecto de carga
 window.addEventListener('load', function () {
   var loader = document.getElementById('loader');
-  setTimeout(function () {
-    loader.style.display = 'none';
-  }, 1000); // Espera 1 segundo antes de ocultar el contenedor de carga
+  if (loader) {
+    setTimeout(function () {
+      loader.style.display = 'none';
+    }, 1000); // Espera 1 segundo antes de ocultar el contenedor de carga
+  }
 });
 
 
 // efecto maquina de escribir
 const maquina1 = document.getElementById('maquina-escribir1');
 /* const maquina2 = document.getElementById('header-habilidad'); */
-const maquina3 = document.getElementById('maquina-escribir3');
 
 
 const maquinaescribir1 = (text = '', tiempo = 200, etiqueta = '') => {
@@ -28,28 +29,37 @@ const maquinaescribir1 = (text = '', tiempo = 200, etiqueta = '') => {
 }
 
 // para que el efecto se ejecute luego que la pagina cargue
-window.onload = function () {
+window.addEventListener('load', function () {
   maquinaescribir1('hola soy Anyeli Rodríguez editora. Este es mi portafolios donde veras las cosas que hago espero lo disfrutes.', 25, maquina1);
 
-}
+});
 
 // jQuery para el menu
 $(document).ready(main);
-var contador = 1;
 
 function main() {
   $('.menu_bar').click(function () {
-    // $('nav').toggle();
-    if (contador == 1) {
-      $('nav').animate({
-        left: '0'
-      });
-      contador = 0;
-    } else {
-      contador = 1;
-      $('nav').animate({
+    var isOpen = $('nav').hasClass('menu-abierto');
+    $('nav').stop(true, true).animate({
+      left: isOpen ? '-100%' : '0'
+    });
+    $('nav').toggleClass('menu-abierto', !isOpen);
+  });
+
+  // Cerrar el menu al elegir un enlace
+  $('nav a').click(function () {
+    if ($('nav').hasClass('menu-abierto')) {
+      $('nav').stop(true, true).animate({
         left: '-100%'
       });
+      $('nav').removeClass('menu-abierto');
+    }
+  });
+
+  // Evitar que el menu quede abierto al volver a escritorio
+  $(window).resize(function () {
+    if ($(window).width() > 720 && $('nav').hasClass('menu-abierto')) {
+      $('nav').stop(true, true).css('left', '').removeClass('menu-abierto');
     }
   });
 }
@@ -65,6 +75,7 @@ const track = document.getElementById('skillsTrack');
 
     // 1. Configuración de Autoplay hacia la izquierda
     const speed = 1; // Velocidad de desplazamiento (aumenta para mayor velocidad)
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isPaused = false;
 
     function autoPlay() {
@@ -79,8 +90,10 @@ const track = document.getElementById('skillsTrack');
       requestAnimationFrame(autoPlay);
     }
 
-    // Iniciar loop automático
-    requestAnimationFrame(autoPlay);
+    // Iniciar loop automático (solo si no se prefiere movimiento reducido)
+    if (!reduceMotion.matches) {
+      requestAnimationFrame(autoPlay);
+    }
 
     // Pausar autoplay cuando el cursor entra al carrusel
     container.addEventListener('mouseenter', () => isPaused = true);
@@ -88,11 +101,12 @@ const track = document.getElementById('skillsTrack');
 
     // 2. Navegación con Botones
     const stepScroll = 180;
+    const scrollBehavior = reduceMotion.matches ? 'auto' : 'smooth';
     prevBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -stepScroll, behavior: 'smooth' });
+      track.scrollBy({ left: -stepScroll, behavior: scrollBehavior });
     });
     nextBtn.addEventListener('click', () => {
-      track.scrollBy({ left: stepScroll, behavior: 'smooth' });
+      track.scrollBy({ left: stepScroll, behavior: scrollBehavior });
     });
 
     // 3. Arrastre Manual (Drag & Drop)
@@ -118,9 +132,11 @@ const track = document.getElementById('skillsTrack');
 
     // 4. Tooltip Flotante
     cards.forEach(card => {
-      card.addEventListener('mouseenter', () => {
+      card.addEventListener('mouseenter', (e) => {
         const name = card.getAttribute('data-name');
         tooltip.textContent = name;
+        tooltip.style.left = `${e.clientX}px`;
+        tooltip.style.top = `${e.clientY - 10}px`;
         tooltip.classList.add('active');
       });
 

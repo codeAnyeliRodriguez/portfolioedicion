@@ -12,9 +12,6 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Anyeli_desing</title>
-
-     
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
@@ -30,7 +27,8 @@
  
  <style>
     #particles-js {
-      height: 700px;
+      height: 100vh;
+      width: 100%;
       position: fixed;
       z-index: -1;
     }
@@ -43,6 +41,7 @@
       background: rgba(0, 0, 0, 0.9);
       height: 100%;
       width: 100%;
+      padding: 20px;
       z-index: 100;
       display: none;
       justify-content: center;
@@ -132,7 +131,6 @@
     <div id="particles-js"></div>
   <header>
     <div class="menu_bar">
-      <span class="fa-solid fa-bars"></span>
       <!-- <a href="#" class="btn-menu">menu</a> -->
       <p class="btn-menu"> <ion-icon name="menu" class="menu"></ion-icon></p>
     </div>
@@ -171,9 +169,9 @@
     </div>
   </section>
   
-  <button class="glow-btn" href="mailto: anyelib.dev.com?subject=Consulta%20desde%20la%20web" >
+  <a class="glow-btn" href="https://mail.google.com/mail/?view=cm&fs=1&to=anyelib.agent@gmail.com&su=Consulta%20desde%20la%20web" target="_blank" rel="noopener noreferrer">
     <span>Email</span>
-  </button>
+  </a>
 
   <!-- galeria -->
 
@@ -191,10 +189,8 @@
       <div class="video"><video src="./misvideos/formato-utilizar.webm" autoplay loop muted></video></div>
       <div class="video"><video src="./misvideos/eldinero.webm" autoplay loop muted></video></div>
       <div class="video"><video src="./misvideos/flyer-edicion.webm" autoplay loop muted></video></div>
-      <div class="video"><video src="./misvideos/animacionGenerador.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/mistomas-1.webm" autoplay loop muted></video></div>
     </div>
-    </div>
-    
   </section>
 
   <!-- Sección 2: Miniaturas -->
@@ -279,7 +275,7 @@
 <!---footer-->
 <!-- sociales flotantes -->
 <div class="socials">
-  <a href="https://www.instagram.com/anyeli_desing?stkn=azg1c2h3emRuMXow" target="_blank" title="mi github" id="mi-whatsapp">
+  <a href="https://www.instagram.com/anyeli_desing?stkn=azg1c2h3emRuMXow" target="_blank" title="mi github" id="mi-instagram">
       <ion-icon name="logo-instagram" id="mi-instagramf"></ion-icon>
     </a>
   <a href=" https://wa.me/+18099678989/?text=urlencodedtext" target="_blank" title="mi github" id="mi-whatsapp">
@@ -288,11 +284,9 @@
   
 
 </div>
-</br>
 <footer>
 
-  <p class="f1">Built with ♡ by <a href="CV.html" class="f1-a" target="_blank">Anyeli Rodriguez</a><a id="este-proyecto" title="CV"
-      onclick="mostrarTitulo(this)"><ion-icon name="information-circle-outline" class="icono-info"></ion-ico></a></p>
+  <p class="f1">Built with ♡ by <a href="CV.html" class="f1-a" target="_blank">Anyeli Rodriguez</a><a id="este-proyecto" title="CV"><ion-icon name="information-circle-outline" class="icono-info"></ion-icon></a></p>
 
         
         <p class="f2">instagram: <a href="https://www.instagram.com/anyeli_desing?stkn=azg1c2h3emRuMXow" class="f2-a" target="_blank">
@@ -326,6 +320,14 @@
     const popupVideo = popup.querySelector('video');
     const closeBtn = popup.querySelector('span');
 
+    // Cerrar modal y liberar el scroll de la página
+    function cerrarPopup() {
+      popup.style.display = 'none';
+      popupVideo.pause();
+      popupVideo.src = '';
+      document.body.style.overflow = '';
+    }
+
     // Manejo de clics en todos los vídeos de la galería
     document.querySelectorAll('.contenedor-galeria video').forEach(video => {
       video.addEventListener('click', () => {
@@ -333,6 +335,7 @@
         popupVideo.style.display = 'block';
         popupVideo.src = video.getAttribute('src');
         popup.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
       });
     });
 
@@ -344,22 +347,24 @@
         popupImg.style.display = 'block';
         popupImg.src = img.getAttribute('src');
         popup.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
       });
     });
 
     // Cerrar modal
-    closeBtn.addEventListener('click', () => {
-      popup.style.display = 'none';
-      popupVideo.pause();
-      popupVideo.src = '';
-    });
+    closeBtn.addEventListener('click', cerrarPopup);
 
     // Cerrar al hacer clic fuera del contenido
     popup.addEventListener('click', (e) => {
       if (e.target === popup) {
-        popup.style.display = 'none';
-        popupVideo.pause();
-        popupVideo.src = '';
+        cerrarPopup();
+      }
+    });
+
+    // Cerrar con la tecla Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && popup.style.display === 'flex') {
+        cerrarPopup();
       }
     });
 
