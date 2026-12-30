@@ -200,9 +200,16 @@ if (!reduceMotionEntrada.matches && 'IntersectionObserver' in window) {
 
   const observador = new IntersectionObserver((entradas) => {
     entradas.forEach((entrada) => {
-      if (entrada.isIntersecting) {
-        entrada.target.classList.add('visible');
-        observador.unobserve(entrada.target);
+      const activo = entrada.isIntersecting;
+      entrada.target.classList.toggle('visible', activo);
+
+      // Reinicia el subrayado desde el centro en cada entrada del título
+      if (entrada.target.tagName === 'H1') {
+        entrada.target.classList.remove('linea-activa');
+        if (activo) {
+          void entrada.target.offsetWidth;
+          entrada.target.classList.add('linea-activa');
+        }
       }
     });
   }, { threshold: 0.05 });
