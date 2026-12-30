@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-MKZJFQDM"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anyeli_desing</title>
+
+     
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <!-- fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inconsolata&display=swap" rel="stylesheet">
+  <link rel="shortcut icon" href="imagenes/yo-Anyeli.png" type="image/x-icon">
+  <!--iconos carrusel-->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
+  <title>Anyeli_desing 💻❤️</title>
+ 
+ <style>
+    #particles-js {
+      height: 700px;
+      position: fixed;
+      z-index: -1;
+    }
+
+    /* Estilos recomendados para el lightbox/popup */
+    .popup-media {
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: rgba(0, 0, 0, 0.9);
+      height: 100%;
+      width: 100%;
+      z-index: 100;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .popup-media span {
+      position: absolute;
+      top: 15px;
+      right: 25px;
+      font-size: 40px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      z-index: 101;
+    }
+
+    .popup-media img,
+    .popup-media video {
+      max-width: 90%;
+      max-height: 80%;
+      border: 2px solid #fff;
+      object-fit: contain;
+    }
+
+    /* Posicionamiento fijo en el lateral derecho */
+.scroll-indicator {
+  position: fixed;
+  right: 30px;
+  top: 20%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 1000;
+  font-family: monospace, sans-serif;
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+/* Estilo del texto del porcentaje */
+.scroll-indicator span {
+  writing-mode: vertical-rl; /* Texto orientado verticalmente */
+  transform: rotate(180deg);
+}
+
+/* Línea o riel de progreso */
+.scroll-track {
+  width: 2px;
+  height: 100px;
+  background-color: rgba(255, 255, 255, 0.2);
+  position: relative;
+  border-radius: 2px;
+}
+
+/* Indicador que se mueve según el scroll */
+.scroll-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background-color: #ffffff;
+  border-radius: 2px;
+  transition: height 0.1s ease-out;
+}
+  </style>
+</head>
+<body>
+
+  <!-- Indicador de porcentaje de scroll -->
+<div class="scroll-indicator" id="scrollIndicator">
+  <span id="scrollPercent">0%</span>
+  <div class="scroll-track">
+    <div class="scroll-thumb" id="scrollThumb"></div>
+  </div>
+</div>
+
+ <!-- efecto de carga -->
+<!--   <div id="loader">
+    <div class="spinner"></div>
+    <p>Cargando...</p>
+  </div> -->
+
+    <div id="particles-js"></div>
+  <header>
+    <div class="menu_bar">
+      <span class="fa-solid fa-bars"></span>
+      <!-- <a href="#" class="btn-menu">menu</a> -->
+      <p class="btn-menu"> <ion-icon name="menu" class="menu"></ion-icon></p>
+    </div>
+    <nav>
+      <ul>
+        <!-- li*5>a[href='#'] -->
+        <li><a href="#imagen-fondo"><span class="-icon-"><ion-icon name="person" class="person"></ion-icon></span>
+           About me</a></li>
+  
+           
+           <li><a href="#videos"><span class="-icon-"><ion-icon name="caret-forward-circle-outline"></ion-icon></span>videos</a></li>
+            
+            <li><a href="#miniaturas"><span class="-icon-"><ion-icon name="film-outline"></ion-icon></span>miniaturas</a></li>
+              
+              <li><a href="#flyers"><span class="-icon-"><ion-icon name="newspaper-outline"></ion-icon>
+</span>flyers</a>
+              </li>
+              <li><a href="#carouselContainer"><span class="-icon-"><ion-icon name="code-slash"
+                      class="code-slashh"></ion-icon></span>Skills</a></li>
+
+              <li><a href="#youtube"><span class="-icon-"><ion-icon name="logo-youtube"></ion-icon></span>Youtube</a></li>
+      </ul>
+    </nav>
+  </header>
+  <section class="imagen-fondo" id="imagen-fondo">
+    <div class="transparent-container" title="me">
+      <div class="transparent" id="transparent">
+        <img src="./imagenes/yo-Anyeli.png" class="me" alt="">
+        <p class="me-name">Anyeli_desing &#128187;</p>
+      </div>
+    </div>
+    <div class="texto-contenedor">
+      <span class="texto" id="maquina-escribir1">
+        <!-- En el JS -->
+      </span>
+    </div>
+  </section>
+  
+  <button class="glow-btn" href="mailto: anyelib.dev.com?subject=Consulta%20desde%20la%20web" >
+    <span>Email</span>
+  </button>
+
+  <!-- galeria -->
+
+ <!-- Sección 1: Edición de Video -->
+  <section class="galeria">
+    <h1 id="videos">Edición de vídeo</h1>
+    <div class="contenedor-galeria">
+      <div class="video"><video src="./misvideos/animacionGenerador.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/secreto_animacion.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/jackneel y hormozy.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/edicion-avanzada.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/mr.beast.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/0808(1).webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/0809(1).webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/formato-utilizar.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/eldinero.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/flyer-edicion.webm" autoplay loop muted></video></div>
+      <div class="video"><video src="./misvideos/animacionGenerador.webm" autoplay loop muted></video></div>
+    </div>
+    </div>
+    
+  </section>
+
+  <!-- Sección 2: Miniaturas -->
+  <section class="galeria">
+    <h1 id="miniaturas">Miniaturas</h1>
+    <div class="contenedor-galeria">
+      <div class="video"><img src="./miniaturas/perro_robot.webp" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/tolentino_meme.webp" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/Miniatura_generador-00000001.webp" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/hormozyftjackneelminiatura.webp" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/miniatura-el-dinero.webp" alt="Miniatura El Dinero"></div>
+      <div class="video"><img src="./miniaturas/miniatura-formato.webp" alt="Miniatura Formato"></div>
+      <div class="video"><img src="./miniaturas/video-portada.webp" alt="Video Portada"></div>
+      <div class="video"><img src="./miniaturas/miniatura2.webp" alt="Video Portada"></div>
+      <div class="video"><img src="./miniaturas/miniatura.webp" alt="Video Portada"></div>
+       <div class="video"><img src="./miniaturas/miniaturaDonato.webp" alt="Video Portada"></div>
+    </div>
+  </section>
+
+  <!-- Sección 3: Flyers -->
+  <section class="galeria">
+    <h1 id="flyers">Flyers</h1>
+    <div class="contenedor-galeria">
+      <div class="video"><img src="./flyers/destapador-tiktok.webp" alt="Flyer Destapador TikTok"></div>
+      <div class="video"><img src="./flyers/flyer-edicion-video.webp" alt="Flyer Edición de Video"></div>
+      <div class="video"><img src="./flyers/medidor-de-llantas-doble2.webp" alt="Flyer Medidor Llantas"></div>
+      <div class="video"><img src="./flyers/medidor-llantas-doble.webp" alt="Flyer Medidor Llantas Doble"></div>
+      <div class="video"><img src="./flyers/serv-vector-of.webp" alt="Flyer Servicio Vector"></div>
+    </div>
+  </section>
+
+  <section class="galeria">
+    <h1 id="youtube">youtube</h1>
+    <div class="contenedor-galeria">
+      <div class="video"><iframe width="360" height="315" src="https://www.youtube.com/embed/8aFjr5tanbE?si=CrzlBeBcdfn8ja4M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+      <div class="video"><iframe width="360" height="315" src="https://www.youtube.com/embed/kK4H3r9WWYk?si=DRaphYYhD_6zn2fb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+     
+    </div>
+  </section>
+
+  <!-- Modal / Pop-up Unificado -->
+  <div class="popup-media">
+    <span>&times;</span>
+    <img src="" alt="Vista previa amplia" style="display: none;">
+    <video src="" controls autoplay style="display: none;"></video>
+  </div>
+
+<!--iconos carrusel-->
+<div class="skills-carousel-container" id="carouselContainer">
+    <button class="nav-btn prev" id="prevBtn" aria-label="Anterior">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div class="skills-track" id="skillsTrack">
+      <div class="skill-card" data-name="HTML5"><i class="devicon-html5-plain"></i></div>
+      <div class="skill-card" data-name="CSS3"><i class="devicon-css3-plain"></i></div>
+      <div class="skill-card" data-name="JavaScript"><i class="devicon-javascript-plain"></i></div>
+      <div class="skill-card" data-name="canva"><i class="devicon-canva-original"></i></div>
+      <div class="skill-card" data-name="photoshop"><i class="devicon-photoshop-plain"></i></div>
+      <div class="skill-card" data-name="capcut"> <img src="./imagenes/capcut-customized.svg" height="40px"></div>
+      
+
+      <div class="skill-card" data-name="blender"><i class="devicon-blender-original"></i></div>
+      <div class="skill-card" data-name="davinci resolve"><img src="./imagenes/davinci-resolve-customized.svg" class="devicon-photoshop-plain" height="40px"></div>
+       <div class="skill-card" data-name="premierepro"><i class="devicon-premierepro-plain"></i></div>
+      
+      <div class="skill-card" data-name="After Effects"><i class="devicon-aftereffects-plain"></i></div>
+      <div class="skill-card" data-name="Figma"><i class="devicon-figma-plain"></i></div>
+      <div class="skill-card" data-name="bootstrap"><i class="devicon-bootstrap-plain"></i></div>
+      <div class="skill-card" data-name="Git"><i class="devicon-git-plain"></i></div>
+    </div>
+
+    <button class="nav-btn next" id="nextBtn" aria-label="Siguiente">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <div class="skill-tooltip" id="skillTooltip"></div>
+
+
+<!---footer-->
+<!-- sociales flotantes -->
+<div class="socials">
+  <a href="https://www.instagram.com/anyeli_desing?stkn=azg1c2h3emRuMXow" target="_blank" title="mi github" id="mi-whatsapp">
+      <ion-icon name="logo-instagram" id="mi-instagramf"></ion-icon>
+    </a>
+  <a href=" https://wa.me/+18099678989/?text=urlencodedtext" target="_blank" title="mi github" id="mi-whatsapp">
+    <ion-icon name="logo-whatsapp" id="mi-whatsappf"></ion-icon>
+  </a>
+  
+
+</div>
+</br>
+<footer>
+
+  <p class="f1">Built with ♡ by <a href="CV.html" class="f1-a" target="_blank">Anyeli Rodriguez</a><a id="este-proyecto" title="CV"
+      onclick="mostrarTitulo(this)"><ion-icon name="information-circle-outline" class="icono-info"></ion-ico></a></p>
+
+        
+        <p class="f2">instagram: <a href="https://www.instagram.com/anyeli_desing?stkn=azg1c2h3emRuMXow" class="f2-a" target="_blank">
+          anyeli_desing</a> </p>
+
+         <p class="f2">tiktok: <a href="https://www.instagram.com/anyeli_desing?stkn=azg1c2h3emRuMXowz" class="f2-a" target="_blank">
+          anyeli_motiondesing</a> </p>
+
+          <p class="f2">Discord: <a href="https://discord.com/channels/@me" class="f2-a" target="_blank">A. La bb💋#2825</a> </p>
+          
+          <p class="f2">Github: <a href="https://github.com/codeAnyeliRodriguez" class="f2-a" target="_blank">
+              codeAnyeliRodriguez</a> </p>
+        
+  <!-- <p class="codewars">You can see how I solve some code challenges in my profile: <a
+      href="https://www.codewars.com/users/codeAnyeliRodriguez1" class="f3-a" target="_blank">codewars <img
+        src="./imagenes/logo.codewars.svg" class="codeimg" alt=""></a></p> -->
+  <p id="fecha" class="fecha">Updated in 2026</p>
+
+</footer>
+  <!-- JS -->
+<script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+<script src="https://code.jquery.com/jquery-latest.js"></script>
+<script src="particles.js"></script>
+<script src="particulas.js"></script>
+  <script src="app.js"></script>
+  <!-- galeria -->
+ <!-- JavaScript Unificado -->
+  <script>
+    const popup = document.querySelector('.popup-media');
+    const popupImg = popup.querySelector('img');
+    const popupVideo = popup.querySelector('video');
+    const closeBtn = popup.querySelector('span');
+
+    // Manejo de clics en todos los vídeos de la galería
+    document.querySelectorAll('.contenedor-galeria video').forEach(video => {
+      video.addEventListener('click', () => {
+        popupImg.style.display = 'none';
+        popupVideo.style.display = 'block';
+        popupVideo.src = video.getAttribute('src');
+        popup.style.display = 'flex';
+      });
+    });
+
+    // Manejo de clics en todas las imágenes de la galería
+    document.querySelectorAll('.contenedor-galeria img').forEach(img => {
+      img.addEventListener('click', () => {
+        popupVideo.style.display = 'none';
+        popupVideo.pause();
+        popupImg.style.display = 'block';
+        popupImg.src = img.getAttribute('src');
+        popup.style.display = 'flex';
+      });
+    });
+
+    // Cerrar modal
+    closeBtn.addEventListener('click', () => {
+      popup.style.display = 'none';
+      popupVideo.pause();
+      popupVideo.src = '';
+    });
+
+    // Cerrar al hacer clic fuera del contenido
+    popup.addEventListener('click', (e) => {
+      if (e.target === popup) {
+        popup.style.display = 'none';
+        popupVideo.pause();
+        popupVideo.src = '';
+      }
+    });
+
+
+    window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop;
+  const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+  
+  // Calcular el porcentaje de scroll (de 0 a 100)
+  const scrollPercent = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+  const roundedPercent = Math.round(scrollPercent);
+
+  // Actualizar el texto del porcentaje
+  const percentElement = document.getElementById('scrollPercent');
+  if (percentElement) {
+    percentElement.textContent = roundedPercent + '%';
+  }
+
+  // Actualizar la altura de la barra de progreso
+  const thumbElement = document.getElementById('scrollThumb');
+  if (thumbElement) {
+    thumbElement.style.height = scrollPercent + '%';
+  }
+});
+  </script>
+</body>
+</html>
