@@ -149,3 +149,63 @@ const track = document.getElementById('skillsTrack');
         tooltip.classList.remove('active');
       });
     });
+
+// Bucle continuo de las previsualizaciones (evita que se queden en negro al terminar)
+const previews = document.querySelectorAll('.contenedor-galeria video');
+// Inicio del tramo negro final en los archivos que lo tienen
+const saltarNegro = {
+  'mistomas-1.webm': 18.5,
+  'mr.beast.webm': 29.55
+};
+
+function reproducirPreview(video) {
+  const nombre = video.getAttribute('src').split('/').pop();
+  const corte = saltarNegro[nombre];
+  if (corte && video.currentTime >= corte) {
+    video.currentTime = 0;
+  }
+  if (video.paused) {
+    video.play().catch(() => {});
+  }
+}
+
+previews.forEach(video => {
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+
+  reproducirPreview(video);
+  video.addEventListener('loadeddata', () => reproducirPreview(video));
+  video.addEventListener('timeupdate', () => reproducirPreview(video));
+  video.addEventListener('ended', () => reproducirPreview(video));
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) {
+    previews.forEach(reproducirPreview);
+  }
+});
+
+// Aparición suave de títulos, tarjetas y bloques al entrar en pantalla
+const reduceMotionEntrada = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (!reduceMotionEntrada.matches && 'IntersectionObserver' in window) {
+  const elementosEntrada = document.querySelectorAll(
+    '.galeria h1, .galeria h2, .contenedor-galeria .video, .skills-carousel-container, footer'
+  );
+
+  elementosEntrada.forEach((elemento, indice) => {
+    elemento.classList.add('entrada');
+    elemento.style.transitionDelay = `${Math.min(indice % 4, 3) * 40}ms`;
+  });
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.05 });
+
+  elementosEntrada.forEach((elemento) => observador.observe(elemento));
+}

@@ -649,12 +649,18 @@ footer {
     min-height: auto; 
   }
 
-  .galeria h1{
+  .galeria h1,
+  .galeria h2{
     color: #fff;
     text-align: center;
     padding: 15px;
     font-size: 40px;
     font-weight: normal;
+  }
+
+  .galeria h2{
+    font-size: 26px;
+    padding: 10px;
   }
 
   .galeria .contenedor-galeria{
@@ -736,12 +742,18 @@ cursor: pointer;
     min-height: auto; 
   }
 
-  .galeria h1{
+  .galeria h1,
+  .galeria h2{
     color: #fff;
     text-align: center;
     padding: 15px;
     font-size: 40px;
     font-weight: normal;
+  }
+
+  .galeria h2{
+    font-size: 26px;
+    padding: 10px;
   }
 
   .galeria .contenedor-galeria{
@@ -809,6 +821,75 @@ cursor: pointer;
   }
 }
 
+/* Animaciones de entrada y flotación sutil */
+@keyframes entradaSuave {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pendulo {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+
+@keyframes penduloTarjeta {
+  from { transform: translateY(-6px) rotate(-2.5deg); }
+  to { transform: translateY(6px) rotate(2.5deg); }
+}
+
+.transparent {
+  transform-origin: top center;
+  animation: aparecer 0.45s ease-out 0.1s both,
+             penduloTarjeta 4s ease-in-out 0.55s infinite alternate;
+}
+
+.texto-contenedor {
+  animation: entradaSuave 0.45s ease-out 0.25s both;
+}
+
+.glow-btn {
+  animation: entradaSuave 0.45s ease-out 0.4s both;
+}
+
+header nav ul {
+  animation: aparecer 0.4s ease-out both;
+}
+
+.socials a {
+  transform-origin: top center;
+  animation: pendulo 4s ease-in-out infinite alternate;
+}
+
+.socials a:nth-child(2) {
+  animation-delay: -2s;
+}
+
+.socials a:hover {
+  animation-play-state: paused;
+}
+
+.entrada {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.entrada.visible {
+  opacity: 1;
+  transform: none;
+}
+
 /* Respeta la preferencia de movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   #maquina-escribir1,
@@ -827,6 +908,18 @@ cursor: pointer;
   .skill-card:hover,
   .glow-btn:active {
     transform: none;
+  }
+
+  .transparent,
+  .texto-contenedor,
+  .glow-btn,
+  header nav ul,
+  .socials a,
+  .entrada {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 
   * {
