@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inconsolata&display=swap" rel="stylesheet">
-  <link rel="shortcut icon" href="imagenes/yo-Anyeli.png" type="image/x-icon">
+  <link rel="shortcut icon" href="imagenes/favicon.png" type="image/png">
   <!--iconos carrusel-->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
@@ -158,14 +158,24 @@
   <section class="imagen-fondo" id="imagen-fondo">
     <div class="transparent-container" title="me">
       <div class="transparent" id="transparent">
-        <img src="./imagenes/yo-Anyeli.png" class="me" alt="">
+        <img src="./imagenes/yo-Anyeli.webp" class="me" alt="" fetchpriority="high">
         <p class="me-name">Anyeli_desing &#128187;</p>
       </div>
     </div>
     <div class="texto-contenedor">
-      <span class="texto" id="maquina-escribir1">
-        <!-- En el JS -->
-      </span>
+      <span class="texto" id="maquina-escribir1"></span>
+      <script>
+        (() => {
+          const etiqueta = document.getElementById('maquina-escribir1');
+          const texto = 'hola soy Anyeli Rodríguez editora. Este es mi portafolios donde veras las cosas que hago espero lo disfrutes.';
+          let cont = 0;
+          const intervalo = setInterval(() => {
+            etiqueta.textContent += texto[cont];
+            cont++;
+            if (cont === texto.length) clearInterval(intervalo);
+          }, 25);
+        })();
+      </script>
     </div>
   </section>
   
@@ -181,21 +191,21 @@
 
     <h2 id="reels">reels</h2>
     <div class="contenedor-galeria">
-      <div class="video"><video src="./misvideos/jackneel y hormozy.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/edicion-avanzada.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/0808(1).webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/mr.beast.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/mistomas-1.webm" autoplay loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/jackneel y hormozy.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/edicion-avanzada.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/0808(1).mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/mr.beast.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/mistomas-1.mp4" preload="metadata" loop muted playsinline></video></div>
     </div>
 
     <h2 id="motion-grapics">motion grapics</h2>
     <div class="contenedor-galeria">
-      <div class="video"><video src="./misvideos/animacionGenerador.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/secreto_animacion.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/0809(1).webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/formato-utilizar.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/eldinero.webm" autoplay loop muted playsinline></video></div>
-      <div class="video"><video src="./misvideos/flyer-edicion.webm" autoplay loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/animacionGenerador.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/secreto_animacion.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/0809(1).mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/formato-utilizar.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/eldinero.mp4" preload="metadata" loop muted playsinline></video></div>
+      <div class="video"><video src="./misvideos/mp4/flyer-edicion.mp4" preload="metadata" loop muted playsinline></video></div>
     </div>
   </section>
 
@@ -203,9 +213,9 @@
   <section class="galeria">
     <h1 id="youtube">youtube</h1>
     <div class="contenedor-galeria">
-      <div class="video"><iframe width="360" height="315" src="https://www.youtube.com/embed/8aFjr5tanbE?si=CrzlBeBcdfn8ja4M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video"><iframe width="360" height="315" loading="lazy" src="https://www.youtube.com/embed/8aFjr5tanbE?si=CrzlBeBcdfn8ja4M" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
 
-      <div class="video"><iframe width="360" height="315" src="https://www.youtube.com/embed/kK4H3r9WWYk?si=DRaphYYhD_6zn2fb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video"><iframe width="360" height="315" loading="lazy" src="https://www.youtube.com/embed/kK4H3r9WWYk?si=DRaphYYhD_6zn2fb" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
      
     </div>
   </section>
@@ -214,16 +224,16 @@
   <section class="galeria">
     <h1 id="miniaturas">Miniaturas</h1>
     <div class="contenedor-galeria">
-      <div class="video"><img src="./miniaturas/perro_robot.webp" alt="Miniatura Hormozy ft Jackneel"></div>
-      <div class="video"><img src="./miniaturas/tolentino_meme.webp" alt="Miniatura Hormozy ft Jackneel"></div>
-      <div class="video"><img src="./miniaturas/Miniatura_generador-00000001.webp" alt="Miniatura Hormozy ft Jackneel"></div>
-      <div class="video"><img src="./miniaturas/hormozyftjackneelminiatura.webp" alt="Miniatura Hormozy ft Jackneel"></div>
-      <div class="video"><img src="./miniaturas/miniatura-el-dinero.webp" alt="Miniatura El Dinero"></div>
-      <div class="video"><img src="./miniaturas/miniatura-formato.webp" alt="Miniatura Formato"></div>
-      <div class="video"><img src="./miniaturas/video-portada.webp" alt="Video Portada"></div>
-      <div class="video"><img src="./miniaturas/miniatura2.webp" alt="Video Portada"></div>
-      <div class="video"><img src="./miniaturas/miniatura.webp" alt="Video Portada"></div>
-       <div class="video"><img src="./miniaturas/miniaturaDonato.webp" alt="Video Portada"></div>
+      <div class="video"><img src="./miniaturas/perro_robot.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/tolentino_meme.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/Miniatura_generador-00000001.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/hormozyftjackneelminiatura.webp" width="1080" height="1080" loading="lazy" decoding="async" alt="Miniatura Hormozy ft Jackneel"></div>
+      <div class="video"><img src="./miniaturas/miniatura-el-dinero.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Miniatura El Dinero"></div>
+      <div class="video"><img src="./miniaturas/miniatura-formato.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Miniatura Formato"></div>
+      <div class="video"><img src="./miniaturas/video-portada.webp" width="3333" height="5000" loading="lazy" decoding="async" alt="Video Portada"></div>
+      <div class="video"><img src="./miniaturas/miniatura2.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Video Portada"></div>
+      <div class="video"><img src="./miniaturas/miniatura.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Video Portada"></div>
+       <div class="video"><img src="./miniaturas/miniaturaDonato.webp" width="1365" height="768" loading="lazy" decoding="async" alt="Video Portada"></div>
     </div>
   </section>
 
@@ -231,11 +241,11 @@
   <section class="galeria">
     <h1 id="flyers">Flyers</h1>
     <div class="contenedor-galeria">
-      <div class="video"><img src="./flyers/destapador-tiktok.webp" alt="Flyer Destapador TikTok"></div>
-      <div class="video"><img src="./flyers/flyer-edicion-video.webp" alt="Flyer Edición de Video"></div>
-      <div class="video"><img src="./flyers/medidor-de-llantas-doble2.webp" alt="Flyer Medidor Llantas"></div>
-      <div class="video"><img src="./flyers/medidor-llantas-doble.webp" alt="Flyer Medidor Llantas Doble"></div>
-      <div class="video"><img src="./flyers/serv-vector-of.webp" alt="Flyer Servicio Vector"></div>
+      <div class="video"><img src="./flyers/destapador-tiktok.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Flyer Destapador TikTok"></div>
+      <div class="video"><img src="./flyers/flyer-edicion-video.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Flyer Edición de Video"></div>
+      <div class="video"><img src="./flyers/medidor-de-llantas-doble2.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Flyer Medidor Llantas"></div>
+      <div class="video"><img src="./flyers/medidor-llantas-doble.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Flyer Medidor Llantas Doble"></div>
+      <div class="video"><img src="./flyers/serv-vector-of.webp" width="1080" height="1920" loading="lazy" decoding="async" alt="Flyer Servicio Vector"></div>
     </div>
   </section>
 
@@ -243,7 +253,7 @@
   <div class="popup-media">
     <span>&times;</span>
     <img src="" alt="Vista previa amplia" style="display: none;">
-    <video src="" controls autoplay style="display: none;"></video>
+    <video src="" controls autoplay playsinline style="display: none;"></video>
   </div>
 
 <!--iconos carrusel-->
@@ -287,6 +297,9 @@
     </a>
   <a href=" https://wa.me/+18099678989/?text=urlencodedtext" target="_blank" title="mi github" id="mi-whatsapp">
     <ion-icon name="logo-whatsapp" id="mi-whatsappf"></ion-icon>
+  </a>
+  <a href="https://www.tiktok.com/@anyeli_motiondesing" target="_blank" rel="noopener noreferrer" title="Mi TikTok" id="mi-tiktok">
+    <i class="fa-brands fa-tiktok" id="mi-tiktokf"></i>
   </a>
   
 

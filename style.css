@@ -496,6 +496,14 @@ footer {
   
 }
 
+#mi-tiktokf{
+  height: 50px;
+  width: 50px;
+  font-size: 50px;
+  color: #ffffff;
+  filter: drop-shadow(2px 0 0 #25f4ee) drop-shadow(-2px 0 0 #fe2c55);
+}
+
 #logo-discord {
   height: 50px;
   width: 50px;
@@ -520,6 +528,7 @@ footer {
   position: fixed;
   right: 2%;
   bottom: 50%;
+  z-index: 90;
 }
 
 .socicon {
@@ -875,6 +884,10 @@ header nav ul {
   animation-delay: -1.75s;
 }
 
+.socials a:nth-child(3) {
+  animation-delay: -0.9s;
+}
+
 .socials a:hover {
   animation-play-state: paused;
 }
@@ -898,6 +911,8 @@ header nav ul {
 
 .galeria h1 {
   position: relative;
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: bold;
 }
 
 .galeria h1::after {
@@ -915,47 +930,4 @@ header nav ul {
 
 .galeria h1.linea-activa::after {
   animation: lineaCentro 0.6s ease-out both;
-}
-
-/* Respeta la preferencia de movimiento reducido */
-@media (prefers-reduced-motion: reduce) {
-  #maquina-escribir1,
-  #maquina-escribir3 {
-    animation: none;
-    border-right: 0;
-  }
-
-  .glow-btn:hover::before,
-  .spinner {
-    animation: none;
-  }
-
-  .galeria .contenedor-galeria .video:hover video,
-  .galeria .contenedor-galeria .video:hover img,
-  .skill-card:hover,
-  .glow-btn:active {
-    transform: none;
-  }
-
-  .transparent,
-  .texto-contenedor,
-  .glow-btn,
-  header nav ul,
-  .socials a,
-  .entrada {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
-
-  .galeria h1::after {
-    animation: none !important;
-    transform: translateX(-50%) scaleX(1) !important;
-  }
-
-  * {
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }

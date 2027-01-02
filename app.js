@@ -9,31 +9,6 @@ window.addEventListener('load', function () {
 });
 
 
-// efecto maquina de escribir
-const maquina1 = document.getElementById('maquina-escribir1');
-/* const maquina2 = document.getElementById('header-habilidad'); */
-
-
-const maquinaescribir1 = (text = '', tiempo = 200, etiqueta = '') => {
-  let arrayCaracteres = text.split('');
-  // console.log(arrayCaracteres);
-  etiqueta.innerHTML = ''
-  let cont = 0;
-  let escribir = setInterval(function () {
-    etiqueta.innerHTML += arrayCaracteres[cont]
-    cont++
-    if (cont === arrayCaracteres.length) {
-      clearInterval(escribir)
-    }
-  }, tiempo);
-}
-
-// para que el efecto se ejecute luego que la pagina cargue
-window.addEventListener('load', function () {
-  maquinaescribir1('hola soy Anyeli Rodríguez editora. Este es mi portafolios donde veras las cosas que hago espero lo disfrutes.', 25, maquina1);
-
-});
-
 // jQuery para el menu
 $(document).ready(main);
 
@@ -75,7 +50,6 @@ const track = document.getElementById('skillsTrack');
 
     // 1. Configuración de Autoplay hacia la izquierda
     const speed = 1; // Velocidad de desplazamiento (aumenta para mayor velocidad)
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let isPaused = false;
 
     function autoPlay() {
@@ -90,10 +64,8 @@ const track = document.getElementById('skillsTrack');
       requestAnimationFrame(autoPlay);
     }
 
-    // Iniciar loop automático (solo si no se prefiere movimiento reducido)
-    if (!reduceMotion.matches) {
-      requestAnimationFrame(autoPlay);
-    }
+    // Iniciar loop automático
+    requestAnimationFrame(autoPlay);
 
     // Pausar autoplay cuando el cursor entra al carrusel
     container.addEventListener('mouseenter', () => isPaused = true);
@@ -101,7 +73,7 @@ const track = document.getElementById('skillsTrack');
 
     // 2. Navegación con Botones
     const stepScroll = 180;
-    const scrollBehavior = reduceMotion.matches ? 'auto' : 'smooth';
+    const scrollBehavior = 'smooth';
     prevBtn.addEventListener('click', () => {
       track.scrollBy({ left: -stepScroll, behavior: scrollBehavior });
     });
@@ -150,15 +122,17 @@ const track = document.getElementById('skillsTrack');
       });
     });
 
-// Bucle continuo de las previsualizaciones (evita que se queden en negro al terminar)
+// Previsualizaciones: solo se reproducen los vídeos visibles en pantalla
 const previews = document.querySelectorAll('.contenedor-galeria video');
 // Inicio del tramo negro final en los archivos que lo tienen
 const saltarNegro = {
-  'mistomas-1.webm': 18.5,
-  'mr.beast.webm': 29.55
+  'mistomas-1.mp4': 18.5,
+  'mr.beast.mp4': 29.55
 };
+const visibles = new Set();
 
 function reproducirPreview(video) {
+  if (!visibles.has(video) || document.hidden) return;
   const nombre = video.getAttribute('src').split('/').pop();
   const corte = saltarNegro[nombre];
   if (corte && video.currentTime >= corte) {
@@ -173,22 +147,43 @@ previews.forEach(video => {
   video.muted = true;
   video.loop = true;
   video.playsInline = true;
-
-  reproducirPreview(video);
-  video.addEventListener('loadeddata', () => reproducirPreview(video));
   video.addEventListener('timeupdate', () => reproducirPreview(video));
   video.addEventListener('ended', () => reproducirPreview(video));
 });
 
+if ('IntersectionObserver' in window) {
+  const observadorVideos = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      const video = entrada.target;
+      if (entrada.isIntersecting) {
+        visibles.add(video);
+        video.preload = 'auto';
+        reproducirPreview(video);
+      } else {
+        visibles.delete(video);
+        video.pause();
+      }
+    });
+  }, { rootMargin: '100px 0px', threshold: 0.05 });
+
+  previews.forEach(video => observadorVideos.observe(video));
+} else {
+  previews.forEach(video => {
+    visibles.add(video);
+    reproducirPreview(video);
+  });
+}
+
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) {
-    previews.forEach(reproducirPreview);
+    visibles.forEach(reproducirPreview);
+  } else {
+    previews.forEach(video => video.pause());
   }
 });
 
 // Aparición suave de títulos, tarjetas y bloques al entrar en pantalla
-const reduceMotionEntrada = window.matchMedia('(prefers-reduced-motion: reduce)');
-if (!reduceMotionEntrada.matches && 'IntersectionObserver' in window) {
+if ('IntersectionObserver' in window) {
   const elementosEntrada = document.querySelectorAll(
     '.galeria h1, .galeria h2, .contenedor-galeria .video, .skills-carousel-container, footer'
   );
